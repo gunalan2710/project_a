@@ -1,0 +1,171 @@
+#server:
+#  port: 8080
+#  compression:
+#    enabled: true
+#
+#spring:
+#  application:
+#    name: typebot-java
+#    version: 1.0.0
+#
+#  datasource:
+#    url: jdbc:postgresql://localhost:5433/typebot   # local PostgreSQL DB
+#    username: postgres                               # your local DB username
+#    password: 12345                                  # your local DB password
+#    driver-class-name: org.postgresql.Driver
+#
+#  jpa:
+#    hibernate:
+#      ddl-auto: update                               # auto create/update tables
+#    properties:
+#      hibernate:
+#        dialect: org.hibernate.dialect.PostgreSQLDialect
+#    show-sql: true                                   # enable for debugging
+#
+#  cache:
+#    type: redis
+#    redis:
+#      host: localhost
+#      port: 6379                                     # local Redis
+#
+#  data:
+#    redis:
+#      host: localhost
+#      port: 6379
+#
+#
+#
+#logging:
+#  level:
+#    root: INFO
+#    com.typebot: DEBUG
+#  file:
+#    name: logs/typebot.log
+#
+#management:
+#  endpoints:
+#    web:
+#      exposure:
+#        include: health,metrics,prometheus,info
+#  endpoint:
+#    health:
+#      show-details: always
+#
+#jwt:
+#  secret: MyVeryLongSecretKeyThatIsAtLeast64CharactersLongForHS512Algorithm
+#  expiration: 86400000
+#
+#typebot:
+#  app:
+#    name: TypeBot
+#    version: 1.0.0
+#  api:
+#    base-url: http://localhost:8080
+#    version: v1
+#  features:
+#    enable-integrations: true
+#    enable-analytics: true
+#    enable-export: true
+#  integrations:
+#    openai:
+#      enabled: false
+#      api-key: ${OPENAI_API_KEY:}
+#    stripe:
+#      enabled: false
+#      api-key: ${STRIPE_API_KEY:}
+#    google:
+#      client-id: 202828039345-oq55psr6oun3hgje2longlerb6vtbg7p.apps.googleusercontent.com
+#      client-secret: secret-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
+
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+
+spring:
+  application:
+    name: typebot-java
+    version: 1.0.0
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/typebotai   # local PostgreSQL DB
+    username: postgres                               # your local DB username
+    password: root                                  # your local DB password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update                               # auto create/update tables
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true                                   # enable for debugging
+
+  cache:
+    type: redis
+    redis:
+      host: localhost
+      port: 6379                                     # local Redis
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  # ✅ Add this section for Google OAuth2 login
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 202828039345-oq55psr6oun3hgje2longlerb6vtbg7p.apps.googleusercontent.com
+            client-secret: secret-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
+            scope: openid, profile, email
+            redirect-uri: "http://localhost:8080/Auth/google"
+            client-name: Google
+        provider:
+          google:
+            authorization-uri: https://accounts.google.com/o/oauth2/v2/auth
+            token-uri: https://oauth2.googleapis.com/token
+            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+            user-name-attribute: sub
+
+logging:
+  level:
+    root: INFO
+    com.typebot: DEBUG
+  file:
+    name: logs/typebot.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  endpoint:
+    health:
+      show-details: always
+
+jwt:
+  secret: MyVeryLongSecretKeyThatIsAtLeast64CharactersLongForHS512Algorithm
+  expiration: 86400000
+
+typebot:
+  app:
+    name: TypeBot
+    version: 1.0.0
+  api:
+    base-url: http://localhost:8080
+    version: v1
+  features:
+    enable-integrations: true
+    enable-analytics: true
+    enable-export: true
+  integrations:
+    openai:
+      enabled: false
+      api-key: ${OPENAI_API_KEY:}
+    stripe:
+      enabled: false
+      api-key: ${STRIPE_API_KEY:}

@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: typebot-java
+    version: 1.0.0
+
+  datasource:
+    url: jdbc:postgresql://postgres:5432/typebot
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: false
+
+  cache:
+    type: redis
+    redis:
+      host: redis
+      port: 6379
+
+  data:
+    redis:
+      host: redis
+      port: 6379
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.typebot: DEBUG
+  file:
+    name: logs/typebot.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  endpoint:
+    health:
+      show-details: always
